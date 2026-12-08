@@ -85,6 +85,13 @@ export interface PlanResult {
   integer: (Evaluation & { objectiveValue: number; status: IntegerSolution['status'] }) | null;
   current: CurrentComparison | null;
   insights: Insight[];
+  /** Dados do método, para a seção "como foi calculado". */
+  method: {
+    simplexIterations: number;
+    /** null quando nenhum produto exige unidades inteiras. */
+    integerStatus: IntegerSolution['status'] | null;
+    nodesExplored: number;
+  };
 }
 
 const round = (v: number, d = 6) => Math.round(v * 10 ** d) / 10 ** d;
@@ -209,6 +216,11 @@ export function analyze(
     integer: integerEval,
     current,
     insights: buildInsights(plan, continuous, integerEval, current, m, lp, rounding),
+    method: {
+      simplexIterations: lp.iterations.phase1 + lp.iterations.phase2,
+      integerStatus: integer?.status ?? null,
+      nodesExplored: integer?.nodesExplored ?? 0,
+    },
   };
 }
 
@@ -261,16 +273,18 @@ function buildInsights(
   const produced = c.products.filter((p) => p.quantity > 1e-9);
   const notProduced = c.products.filter((p) => p.quantity <= 1e-9);
 
-  // 1. Recomendação principal
-  const mix = listJoin(produced.map((p) => units(p.quantity, p.name)));
+  // 1. Recomendação principal (a versão prática, em inteiros, quando existir)
+  const practical = integer ?? c;
+  const practicalProduced = practical.products.filter((p) => p.quantity > 1e-9);
+  const mix = listJoin(practicalProduced.map((p) => units(p.quantity, p.name)));
   out.push({
     kind: 'principal',
     title: 'Recomendação',
     text: isMax
-      ? produced.length === 0
+      ? practicalProduced.length === 0
         ? `Com os dados informados, nenhum produto dá lucro: a recomendação é não produzir. Revise preços e custos.`
-        : `Com os recursos disponíveis ${period.in}, a combinação que dá o maior lucro é produzir ${mix}. O lucro estimado é de ${formatBRL(c.objectiveValue)} ${period.per}.`
-      : `Para atender às quantidades exigidas, o plano mais barato é produzir ${mix}, com custo total de ${formatBRL(c.objectiveValue)} ${period.per}.`,
+        : `Com os recursos disponíveis ${period.in}, a combinação que dá o maior lucro é produzir ${mix}. O lucro estimado é de ${formatBRL(practical.objectiveValue)} ${period.per}.`
+      : `Para atender às quantidades exigidas, o plano mais barato é produzir ${mix}, com custo total de ${formatBRL(practical.objectiveValue)} ${period.per}.`,
   });
 
   // 2. Por que essa combinação: rendimento por unidade do principal gargalo
@@ -336,6 +350,17 @@ function buildInsights(
 
   // 4. Produtos que ficaram de fora
   for (const p of notProduced) {
+    const intQty = integer?.products.find((x) => x.id === p.id)?.quantity ?? 0;
+    if (intQty > 1e-9) {
+      out.push({
+        kind: 'fora',
+        title: `${p.name}: só para aproveitar sobras`,
+        text: `No resultado contínuo, ${p.name} ficaria de fora${
+          isMax && p.reducedCost != null && p.reducedCost > 1e-9 ? ` (precisaria lucrar ${formatBRL(p.reducedCost)} a mais por unidade para valer a pena)` : ''
+        }. Na versão em unidades inteiras entram ${units(intQty, p.name).replace(` de ${p.name}`, '')}, porque as outras quantidades foram arredondadas para baixo e sobrou espaço nos recursos.`,
+      });
+      continue;
+    }
     out.push({
       kind: 'fora',
       title: `${p.name} não entrou no plano`,

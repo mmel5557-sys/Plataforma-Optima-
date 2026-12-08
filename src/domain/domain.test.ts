@@ -282,3 +282,18 @@ describe('backup', () => {
     expect(parseBackup('{"app":"OPTIMA","plan":{"version":1}}')).toMatchObject({ ok: false });
   });
 });
+
+describe('explicações coerentes com a recomendação prática', () => {
+  it('a recomendação principal usa a solução inteira e não contradiz produtos que entram só nela', () => {
+    const out = runPlan(examplePlan());
+    if (out.kind !== 'ok') throw new Error('esperava ok');
+    const principal = out.result.insights.find((i) => i.kind === 'principal')!;
+    expect(principal.text).toContain('245 un. de Brigadeiro gourmet');
+    expect(principal.text).not.toContain('242,86');
+    const brownie = out.result.insights.find((i) => i.kind === 'fora' && i.title.startsWith('Brownie'))!;
+    expect(brownie.title).toContain('aproveitar sobras');
+    expect(brownie.text).toContain('2 un.');
+    expect(out.result.method.simplexIterations).toBeGreaterThan(0);
+    expect(out.result.method.integerStatus).toBe('optimal');
+  });
+});
