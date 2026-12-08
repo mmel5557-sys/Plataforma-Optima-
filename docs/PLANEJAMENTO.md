@@ -1,17 +1,35 @@
 # OPTIMA — Planejamento Técnico (Etapa 1)
 
-> Status: **Etapa 1 concluída, exceto a leitura do PFC**: o documento ainda não foi enviado ao projeto.
+> Status: **Etapa 1 concluída.** PFC (Versão 08) lido. Veja a seção 0 com o alinhamento e as divergências.
 > Já implementado e testado: **motor Simplex + Branch and Bound** (prova de conceito da parte mais arriscada).
 > Ainda **não** implementado: interface, cadastros, assistente, simulações, armazenamento.
 
 ---
 
+## 0. Alinhamento com o PFC (Versão 08)
+
+O que o documento define, e como o plano fica:
+
+| Tema no PFC | Situação no plano |
+|---|---|
+| Estudo de caso: biscoitos amanteigados (Bolákia, Diadema/SP); coleta prevista para jan/2027 | Os dados reais ainda não existem. O exemplo demonstrativo será **fictício e identificado** até a coleta |
+| Formulário: nome, preço, **custo variável unitário** (informado), quantidade máxima; recursos: insumos, tempo, equipamentos, orçamento | ✅ Mantido. O custo é **informado** pelo MEI, como no PFC; um "calcular para mim" opcional ajuda a chegar no valor (ver D2) |
+| Jornada: coleta → objetivo → confirmação → Simplex → resultados com interpretação | ✅ Corresponde aos passos do assistente e do painel |
+| Minimizar custos "para atender a uma demanda previamente definida" | ✅ Demanda mínima obrigatória nesse objetivo |
+| Hipóteses de Lachtermacher (divisibilidade) e necessidade de **análise de sensibilidade** | ✅ O Simplex contínuo é o método principal; preços-sombra e custos reduzidos já implementados |
+| Simplex identifica ótimo, **múltiplas soluções**, inviável e ilimitado (Santos et al.) | ⚠️ Inviável e ilimitado ✅. **Múltiplas soluções: falta implementar** (detecção por custo reduzido zero) |
+| Comparar o cenário observado com o cenário ótimo | ✅ Campo opcional "quanto você produz hoje" |
+| Usos: preço cobre custo? ingrediente de maior impacto? novo produto compensa? efeito de mudar quantidades? | ✅ Indicadores de margem, composição de custo (se o MEI informar preços dos insumos) e simulação de cenários |
+| Validação 1: problemas já resolvidos comparados com resultados conhecidos | ✅ Já existe (testes do motor) |
+| **Stack:** TypeScript 6, React 19, Tailwind 4, Vite 8, **TanStack Start**, Vitest 4, GitHub Pages | ⚠️ Divergências de versão e de roteador (ver D6) |
+| **ChatBot com IA**, "assinatura premium"; validação 2 avalia o ChatBot com IA | ⚠️ Conflita com a premissa de custo zero (ver D7) |
+
 ## 1. Situação encontrada
 
-- A pasta do projeto estava **vazia**: nenhum código existente e **nenhum documento do PFC**.
-- Por isso, este planejamento se baseia apenas no briefing. Quando o PFC for adicionado
-  (sugestão: `docs/pfc/`), vou confrontar este plano com a metodologia, o estudo de caso e os
-  requisitos do documento e apontar qualquer divergência antes de implementar.
+- A pasta do projeto estava **vazia**: nenhum código existente.
+- O PFC foi enviado depois e está resumido na seção 0. O arquivo **não** fica no repositório
+  (`docs/pfc/` está no `.gitignore`) porque o repositório será público e o documento traz
+  nomes de pessoas e da empresa estudada.
 
 ## 2. Requisitos identificados
 
@@ -217,14 +235,26 @@ Textos montados por regras a partir dos números reais do modelo, sem frases pro
 
 ## 12. Decisões que preciso de você
 
-- **D1 — Documento do PFC**: envie o arquivo para eu alinhar modelagem, termos e estudo de caso.
-- **D2 — Custo variável**: recomendo **calcular automaticamente** a partir do preço de compra dos
-  insumos × receita, mais um campo "outros custos por unidade" (gás, energia…), com opção de
-  informar o total diretamente. Assim o MEI aprende de onde vem o custo e não há dupla contagem.
+- **D1 — Documento do PFC**: ✅ recebido (Versão 08).
+- **D2 — Custo variável**: o PFC pede o **custo variável unitário informado** pelo MEI. Proposta:
+  manter esse campo e oferecer o botão opcional "calcular para mim" (preço dos insumos × receita +
+  embalagem + outros). Isso também viabiliza "qual ingrediente pesa mais no custo", citado no PFC.
 - **D3 — Período padrão**: recomendo **semana** (o usuário pode trocar).
 - **D4 — Unidades inteiras**: recomendo exibir os dois resultados (Simplex contínuo + inteiro por
   Branch and Bound, claramente identificados) e usar o inteiro como recomendação prática.
   Se o PFC exigir apenas o Simplex, o inteiro vira opcional.
+- **D6 — Stack do PFC**: o texto cita TypeScript 6, Vitest 4 e TanStack Start. O projeto foi criado
+  com TypeScript 7 e Vitest 5 (versões atuais) e o plano previa React Router. Proposta: **ajustar o
+  código às versões do PFC** (TS 6, Vitest 4) e usar o **TanStack Router** com histórico em hash.
+  É a parte de navegação da família TanStack; o TanStack Start completo é voltado a servidor
+  (SSR), o que não se aplica a um site estático no GitHub Pages. Nesse caso, o texto do PFC
+  precisaria trocar "TanStack Start" por "TanStack Router".
+- **D7 — ChatBot com IA**: o PFC descreve um ChatBot com IA (premium) e já fala dele no passado
+  ("foi desenvolvida… com inteligência artificial integrada"). O briefing pede custo zero e
+  honestidade sobre o que é IA. Proposta: implementar o **assistente gratuito e offline** (sem IA
+  generativa), com a interface pronta para plugar uma IA; tratar o "ChatBot com IA premium"
+  como **modelo de negócio futuro**; e ajustar o texto do PFC e a etapa 2 da validação para
+  refletir o que de fato existir.
 - **D5 — Repositório**: este ambiente é temporário. Para não perder o trabalho, é preciso
   conectar um repositório GitHub (que também será usado para publicar no GitHub Pages).
 

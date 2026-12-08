@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Documento do PFC (não publicar: repositório público)
+docs/pfc/
+*.docx
