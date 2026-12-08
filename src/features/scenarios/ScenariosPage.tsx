@@ -80,7 +80,7 @@ function Simulator({ plan, base, stale }: { plan: Plan; base: PlanResult; stale:
         </Callout>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Card className="self-start">
           <CardHeader icon={<FlaskConical />} title="Mudanças a testar" description={`Valores ${per.per}, como no cadastro.`} />
           <CardBody className="space-y-6">

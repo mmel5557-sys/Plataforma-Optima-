@@ -43,7 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         Pular para o conteúdo
       </a>
       <div className="bg-roxo-900 px-4 py-1.5 text-center text-xs font-medium text-roxo-100">
-        Versão em desenvolvimento: algumas funções ainda estão sendo construídas.
+        Versão acadêmica do PFC · gratuita · seus dados ficam só neste navegador
       </div>
 
       <header className="sticky top-0 z-30 border-b border-grafite-200/80 bg-white/85 backdrop-blur-md">

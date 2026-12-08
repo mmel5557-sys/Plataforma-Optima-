@@ -39,6 +39,7 @@ Abra http://localhost:3000.
 |---|---|
 | `npm run dev` | Servidor de desenvolvimento (atualiza a página ao salvar) |
 | `npm test` | Executa os testes automatizados |
+| `npm run e2e` | Teste de ponta a ponta em 3 tamanhos de tela (requer `npm run preview` rodando e Playwright instalado) |
 | `npm run typecheck` | Verifica os tipos do TypeScript |
 | `npm run build` | Gera o site final em `dist/client` |
 | `npm run preview` | Serve o site final localmente, como no GitHub Pages |

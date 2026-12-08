@@ -1,8 +1,10 @@
 # OPTIMA — Planejamento Técnico (Etapa 1)
 
-> Status: **Etapas 1 e 2 concluídas.** Decisões D1–D7 tomadas (seção 12). Próxima: Etapa 3 (funcionalidades).
-> Já implementado e testado: **motor Simplex + Branch and Bound** (prova de conceito da parte mais arriscada).
-> Ainda **não** implementado: interface, cadastros, assistente, simulações, armazenamento.
+> Status: **Etapas 1, 2 e 3 concluídas.** Decisões D1–D7 tomadas (seção 12).
+> Implementado e testado: motor Simplex (duas fases) + Branch and Bound; preenchimento guiado com salvamento
+> local; revisão de dados; painel de resultados (contínuo × inteiro × arredondamento); simulação de cenários;
+> assistente gratuito sem IA generativa (base própria + números do cálculo); backup (exportar/importar).
+> Fora do escopo desta versão: IA generativa (serviço futuro previsto no PFC), sincronização em nuvem, contas de usuário.
 
 ---
 

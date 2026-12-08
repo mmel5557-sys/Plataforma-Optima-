@@ -208,7 +208,7 @@ function Dashboard({ r, plan, model }: { r: PlanResult; plan: Plan; model: Built
         <StatCard icon={<Package />} label="Unidades produzidas" value={qty(main.totals.units)} context={`de ${main.products.filter((p) => p.quantity > 1e-9).length} produtos`} />
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ProductionChart r={r} />
         <ResourcesChart r={r} />
       </div>
@@ -358,7 +358,7 @@ function InsightsSection({ insights }: { insights: Insight[] }) {
         </h2>
         <p className="mt-1 text-sm text-grafite-600">Explicações montadas a partir dos números do seu cálculo.</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {insights.map((i, k) => (
           <Card key={k} className="flex gap-4 p-5">
             <span
@@ -470,7 +470,7 @@ function IntegerComparison({ r }: { r: PlanResult }) {
               <p className="mt-1">
                 Calculado pelo método Branch and Bound, que resolve vários problemas com o Simplex dividindo as possibilidades (por exemplo,
                 “até 12 unidades” ou “13 ou mais”) até achar a melhor combinação em números inteiros
-                {r.method.nodesExplored > 0 && ` (${r.method.nodesExplored} subproblemas analisados)`}. Não é o Simplex sozinho, nem um
+                {r.method.nodesExplored > 0 && ` (${r.method.nodesExplored} ${r.method.nodesExplored === 1 ? "subproblema analisado" : "subproblemas analisados"})`}. Não é o Simplex sozinho, nem um
                 arredondamento.
                 {same ? ' Aqui, os dois resultados coincidem.' : ` A diferença de ${formatBRL(Math.abs(i.objectiveValue - c.objectiveValue))} é o “custo” de não poder fracionar.`}
               </p>
