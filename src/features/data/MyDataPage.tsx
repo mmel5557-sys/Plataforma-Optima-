@@ -38,7 +38,7 @@ function DataActions() {
     const blob = new Blob([makeBackup(plan)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    const slug = (plan.businessName || 'meu-negocio').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
+    const slug = (plan.businessName || 'meu-negocio').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
     a.href = url;
     a.download = `optima-${slug}-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
