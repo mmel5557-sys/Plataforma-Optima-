@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Logo } from '@/design-system';
+import { hydrateStore } from '@/storage/store';
 import { cn } from '@/lib/cn';
 
 interface NavItem {
@@ -33,6 +34,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => setOpen(false), [pathname]);
+  // Carrega os dados salvos neste navegador (uma vez, ao abrir a plataforma)
+  useEffect(() => hydrateStore(), []);
 
   return (
     <div className="flex min-h-dvh flex-col">

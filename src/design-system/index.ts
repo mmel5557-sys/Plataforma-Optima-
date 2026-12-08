@@ -9,3 +9,4 @@ export * from './PageHeader';
 export * from './StatCard';
 export * from './StepProgress';
 export * from './Table';
+export * from './Inputs';

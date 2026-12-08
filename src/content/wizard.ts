@@ -104,7 +104,7 @@ export const WIZARD_STEPS: WizardStep[] = [
         explanation:
           'Some os ingredientes, a embalagem e outros gastos que aumentam conforme você produz mais. Não inclua aluguel ou o DAS do MEI: esses gastos são fixos e não mudam com a quantidade.',
         howToFind:
-          'Divida o preço de cada ingrediente pela quantidade usada. Se 1 kg de chocolate custa R$ 50 e um bolo usa 40 g, o chocolate custa R$ 2,00 por bolo. Na próxima versão, a OPTIMA poderá fazer essa conta para você.',
+          'Divida o preço de cada ingrediente pela quantidade usada. Se 1 kg de chocolate custa R$ 50 e um bolo usa 40 g, o chocolate custa R$ 2,00 por bolo.',
         example: 'R$ 4,50 por unidade',
         prefix: 'R$',
         unit: 'por unidade',

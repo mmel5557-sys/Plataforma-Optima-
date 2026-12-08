@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { WizardStepPage } from '@/features/wizard/WizardStepPage';
+import { ProductsStep } from '@/features/wizard/steps/ProductsStep';
 
-export const Route = createFileRoute('/planejar/produtos')({ component: () => <WizardStepPage index={2} /> });
+export const Route = createFileRoute('/planejar/produtos')({ component: ProductsStep });

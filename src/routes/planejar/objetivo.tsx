@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { WizardStepPage } from '@/features/wizard/WizardStepPage';
+import { ObjectiveStep } from '@/features/wizard/steps/ObjectiveStep';
 
-export const Route = createFileRoute('/planejar/objetivo')({ component: () => <WizardStepPage index={4} /> });
+export const Route = createFileRoute('/planejar/objetivo')({ component: ObjectiveStep });

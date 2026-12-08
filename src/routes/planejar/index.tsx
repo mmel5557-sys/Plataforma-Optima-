@@ -1,12 +1,31 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { ArrowRight, BookOpenCheck, Clock, FilePlus2, Save } from 'lucide-react';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { ArrowRight, BookOpenCheck, Clock, FilePlus2, History, Save } from 'lucide-react';
 import { Page } from '@/app/Page';
-import { Badge, ButtonLink, Callout, Card, PageHeader } from '@/design-system';
+import { Badge, Button, ButtonLink, Callout, Card, PageHeader } from '@/design-system';
 import { WIZARD_STEPS } from '@/content/wizard';
+import { HydrationGate } from '@/storage/HydrationGate';
+import { hasData, useOptima } from '@/storage/store';
 
 export const Route = createFileRoute('/planejar/')({ component: PlanStart });
 
 function PlanStart() {
+  const plan = useOptima((s) => s.plan);
+  const loadExample = useOptima((s) => s.loadExample);
+  const reset = useOptima((s) => s.reset);
+  const navigate = useNavigate();
+  const filled = hasData(plan);
+
+  const openExample = () => {
+    if (filled && !plan.isExample && !window.confirm('Carregar o exemplo vai substituir os dados que você já preencheu neste navegador. Deseja continuar? (Dica: exporte um backup em "Meus dados" antes.)')) return;
+    loadExample();
+    void navigate({ to: '/planejar/revisao' });
+  };
+  const startFresh = () => {
+    if (filled && !window.confirm(plan.isExample ? 'Apagar o exemplo e começar do zero?' : 'Apagar os dados preenchidos e começar do zero?')) return;
+    reset();
+    void navigate({ to: '/planejar/negocio' });
+  };
+
   return (
     <Page narrow className="space-y-8">
       <PageHeader
@@ -15,6 +34,30 @@ function PlanStart() {
         description="Você vai responder algumas perguntas sobre seus recursos, produtos e vendas. Em cada passo há explicações e exemplos."
       />
 
+      <HydrationGate>
+        {filled && (
+          <Card className="flex flex-wrap items-center gap-4 p-5 ring-2 ring-roxo-200">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-roxo-600 text-white">
+              <History className="size-5" />
+            </span>
+            <div className="min-w-[12rem] flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-bold">Continuar de onde parou</h2>
+                {plan.isExample && <Badge tone="atencao">Exemplo com dados fictícios</Badge>}
+              </div>
+              <p className="mt-1 text-sm text-grafite-600">
+                {plan.businessName || 'Seu planejamento'}: {plan.resources.length} {plan.resources.length === 1 ? 'recurso' : 'recursos'} e{' '}
+                {plan.products.length} {plan.products.length === 1 ? 'produto' : 'produtos'} salvos neste navegador.
+              </p>
+            </div>
+            <ButtonLink to="/planejar/revisao">
+              Continuar
+              <ArrowRight />
+            </ButtonLink>
+          </Card>
+        )}
+      </HydrationGate>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Card className="flex flex-col p-6">
           <span className="grid size-11 place-items-center rounded-xl bg-roxo-50 text-roxo-700">
@@ -22,10 +65,10 @@ function PlanStart() {
           </span>
           <h2 className="mt-4 text-lg font-bold">Começar do zero</h2>
           <p className="mt-1.5 flex-1 text-sm leading-relaxed text-grafite-600">Cadastre os dados do seu negócio, passo a passo.</p>
-          <ButtonLink to="/planejar/negocio" className="mt-5">
+          <Button onClick={startFresh} className="mt-5">
             Começar
             <ArrowRight />
-          </ButtonLink>
+          </Button>
         </Card>
         <Card className="flex flex-col p-6">
           <span className="grid size-11 place-items-center rounded-xl bg-vinho-50 text-vinho-600">
@@ -33,14 +76,15 @@ function PlanStart() {
           </span>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-bold">Explorar um exemplo</h2>
-            <Badge tone="atencao">Em desenvolvimento</Badge>
+            <Badge tone="atencao">Dados fictícios</Badge>
           </div>
           <p className="mt-1.5 flex-1 text-sm leading-relaxed text-grafite-600">
             Carregue uma confeitaria com dados fictícios para conhecer a plataforma sem cadastrar nada.
           </p>
-          <button type="button" disabled className="mt-5 h-11 cursor-not-allowed rounded-xl bg-grafite-100 px-5 text-sm font-semibold text-grafite-500">
-            Disponível em breve
-          </button>
+          <Button variant="destaque" onClick={openExample} className="mt-5">
+            Carregar exemplo
+            <ArrowRight />
+          </Button>
         </Card>
       </div>
 
