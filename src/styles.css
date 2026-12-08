@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/*
+ * ============================================================
+ *  OPTIMA — Tokens da identidade visual
+ * ============================================================
+ *  Roxo  → ação, tecnologia, navegação (botões principais, links, foco)
+ *  Vinho → destaque, resultado, valor (números-chave, recomendações, marca)
+ *  As duas cores dividem o protagonismo: nenhuma é usada como fundo
+ *  dominante. O fundo é claro e neutro, levemente frio.
+ *
+ *  "static": todas as variáveis de cor ficam disponíveis no CSS, mesmo as
+ *  não usadas em classes (necessário para gráficos e para o guia visual).
+ *
+ *  Tipografia: Plus Jakarta Sans (variável, servida pelo próprio site, sem
+ *  depender do Google Fonts). Números usam algarismos tabulares para alinhar
+ *  valores em tabelas.
+ * ============================================================
+ */
+@theme static {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Roxo */
+  --color-roxo-50: #f6f2fb;
+  --color-roxo-100: #ece3f7;
+  --color-roxo-200: #d9c8ef;
+  --color-roxo-300: #bda2e2;
+  --color-roxo-400: #9b76d0;
+  --color-roxo-500: #7c52ba;
+  --color-roxo-600: #6b3fb3;
+  --color-roxo-700: #56318f;
+  --color-roxo-800: #432771;
+  --color-roxo-900: #2f1b4c;
+
+  /* Vinho */
+  --color-vinho-50: #fbf1f3;
+  --color-vinho-100: #f6e1e6;
+  --color-vinho-200: #ecc2cc;
+  --color-vinho-300: #dc97a8;
+  --color-vinho-400: #c4687f;
+  --color-vinho-500: #b0476a;
+  --color-vinho-600: #8f2f4c;
+  --color-vinho-700: #74253c;
+  --color-vinho-800: #5c1e30;
+  --color-vinho-900: #431622;
+
+  /* Neutros (grafite levemente arroxeado, para harmonizar com a marca) */
+  --color-grafite-0: #ffffff;
+  --color-grafite-25: #fcfbfd;
+  --color-grafite-50: #f7f6f9;
+  --color-grafite-100: #efedf2;
+  --color-grafite-200: #e2dfe7;
+  --color-grafite-300: #cbc6d3;
+  --color-grafite-400: #a29bad;
+  --color-grafite-500: #7a7386;
+  --color-grafite-600: #5b5566;
+  --color-grafite-700: #433e4c;
+  --color-grafite-800: #2c2833;
+  --color-grafite-900: #1c1921;
+
+  /* Estados (reservados: nunca usados como cor de série em gráficos) */
+  --color-sucesso-50: #ecf7f1;
+  --color-sucesso-600: #1f7a50;
+  --color-atencao-50: #fdf5e6;
+  --color-atencao-600: #94600f;
+  --color-erro-50: #fcefef;
+  --color-erro-600: #b42b2b;
+  --color-info-50: #edf3fb;
+  --color-info-600: #2b5f9e;
+
+  /*
+   * Gráficos — paleta categórica validada (daltonismo e contraste):
+   * máximo de 4 séries juntas; acima disso, agrupar em "Outros".
+   * Ordem fixa: a cor acompanha o item, nunca a posição no ranking.
+   */
+  --color-serie-1: #6b3fb3; /* roxo */
+  --color-serie-2: #b0476a; /* vinho */
+  --color-serie-3: #2bb3a0; /* verde-água */
+  --color-serie-4: #c98a12; /* âmbar */
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(47 27 76 / 0.04), 0 4px 16px -4px rgb(47 27 76 / 0.08);
+  --shadow-elevado: 0 2px 4px rgb(47 27 76 / 0.06), 0 12px 32px -8px rgb(47 27 76 / 0.16);
+
+  --animate-entrar: entrar 0.35s ease-out both;
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-grafite-50 font-sans text-grafite-800 antialiased;
+    font-feature-settings: 'ss01';
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-grafite-900;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-roxo-200 text-roxo-900;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-roxo-500;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

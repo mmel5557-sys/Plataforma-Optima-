@@ -1,32 +1,78 @@
-# React + TypeScript + Vite
+# OPTIMA
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Plataforma gratuita de apoio à decisão para microempreendedores individuais (MEIs) do setor
+alimentício. A partir dos produtos, custos e recursos do negócio, a OPTIMA monta um modelo de
+**Programação Linear** e o resolve pelo **Método Simplex**, apresentando a recomendação de
+produção em linguagem simples.
 
-Currently, two official plugins are available:
+Projeto Final de Curso de Administração.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> **Status:** em desenvolvimento. Veja o andamento em [`docs/PLANEJAMENTO.md`](docs/PLANEJAMENTO.md).
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+TypeScript 6 · React 19 · Tailwind CSS 4 · Vite 8 · TanStack Start (modo SPA, páginas
+pré-renderizadas) · Vitest 4 · GitHub Pages.
 
-## Expanding the Oxlint configuration
+Tudo roda no navegador do usuário: não há servidor nem banco de dados. Os dados ficam no
+armazenamento local do navegador.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Executar no seu computador
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Requisitos: [Node.js](https://nodejs.org) 22 ou mais recente e **npm 11**.
+
+```bash
+npm install -g npm@11
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Abra http://localhost:3000.
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento (atualiza a página ao salvar) |
+| `npm test` | Executa os testes automatizados |
+| `npm run typecheck` | Verifica os tipos do TypeScript |
+| `npm run build` | Gera o site final em `dist/client` |
+| `npm run preview` | Serve o site final localmente, como no GitHub Pages |
+
+Para conferir o site final exatamente como ficará no GitHub Pages (no subcaminho `/Optima/`):
+
+```bash
+BASE_PATH=/Optima/ npm run build
+```
+
+```bash
+BASE_PATH=/Optima/ npm run preview
+```
+
+## Publicar no GitHub Pages
+
+A publicação é automática (arquivo `.github/workflows/deploy.yml`):
+
+1. No GitHub, abra o repositório → **Settings → Pages** → em **Source**, escolha **GitHub Actions**.
+2. Envie as alterações para a branch `main`. O GitHub executa os testes, gera o site e o publica.
+3. O endereço fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+
+Se os testes falharem, o site **não** é publicado. A versão anterior continua no ar.
+
+## Organização do código
+
+```
+src/
+├── optimization/   Motor matemático: Simplex (duas fases) e Branch and Bound (PLI)
+├── design-system/  Componentes visuais (botões, cards, campos guiados…)
+├── content/        Textos do preenchimento guiado
+├── features/       Funcionalidades (assistente, resultados, cenários…)
+├── routes/         Páginas (cada arquivo é um endereço do site)
+├── app/            Estrutura geral (menu, rodapé)
+├── lib/            Utilidades (formatação em reais, leitura de números)
+└── styles.css      Tokens da identidade visual
+```

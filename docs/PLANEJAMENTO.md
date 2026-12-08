@@ -1,6 +1,6 @@
 # OPTIMA — Planejamento Técnico (Etapa 1)
 
-> Status: **Etapa 1 concluída.** PFC (Versão 08) lido. Veja a seção 0 com o alinhamento e as divergências.
+> Status: **Etapas 1 e 2 concluídas.** Decisões D1–D7 tomadas (seção 12). Próxima: Etapa 3 (funcionalidades).
 > Já implementado e testado: **motor Simplex + Branch and Bound** (prova de conceito da parte mais arriscada).
 > Ainda **não** implementado: interface, cadastros, assistente, simulações, armazenamento.
 
@@ -54,12 +54,16 @@ O que o documento define, e como o plano fica:
 
 ## 3. Tecnologias escolhidas (e por quê)
 
+> Atualizado após o PFC: o roteamento usa **TanStack Start** (modo SPA + pré-renderização), no
+> lugar do React Router planejado inicialmente. Estado e validação (Zustand, Zod) e gráficos
+> (Recharts) serão confirmados na Etapa 3.
+
 | Tecnologia | Uso | Motivo |
 |---|---|---|
 | **React + TypeScript** | Interface | Componentes reutilizáveis; TypeScript evita erros de tipo (ex.: somar texto com número), que é crítico num sistema de cálculo |
 | **Vite** | Build/servidor local | Rápido, configuração mínima, gera site estático para o GitHub Pages |
 | **Tailwind CSS** | Estilo | Os tokens da identidade visual (cores, tipografia, espaçamentos) ficam centralizados; nada de CSS solto e inconsistente |
-| **React Router (HashRouter)** | Navegação | O GitHub Pages não reescreve URLs; com `#/rota`, recarregar a página nunca dá erro 404 |
+| **TanStack Start** (SPA + pré-renderização) | Navegação e páginas | Previsto no PFC; gera arquivos estáticos compatíveis com o GitHub Pages (ver D6) |
 | **Zustand + persist** | Estado e `localStorage` | Muito mais simples que Redux; o "persist" salva automaticamente no navegador |
 | **Zod** | Validação | Uma única definição das regras de dados serve para formulários, importação de backup e migração de versões |
 | **Recharts** | Gráficos | Gratuito, baseado em SVG (nítido em qualquer tela), API em React |
@@ -233,36 +237,45 @@ Textos montados por regras a partir dos números reais do modelo, sem frases pro
 | Perda de dados ao limpar o navegador | Aviso + exportação de backup |
 | Ambiente de desenvolvimento temporário | Código precisa estar num repositório GitHub (decisão D5) |
 
-## 12. Decisões que preciso de você
+## 12. Decisões tomadas
 
-- **D1 — Documento do PFC**: ✅ recebido (Versão 08).
-- **D2 — Custo variável**: o PFC pede o **custo variável unitário informado** pelo MEI. Proposta:
-  manter esse campo e oferecer o botão opcional "calcular para mim" (preço dos insumos × receita +
-  embalagem + outros). Isso também viabiliza "qual ingrediente pesa mais no custo", citado no PFC.
-- **D3 — Período padrão**: recomendo **semana** (o usuário pode trocar).
-- **D4 — Unidades inteiras**: recomendo exibir os dois resultados (Simplex contínuo + inteiro por
-  Branch and Bound, claramente identificados) e usar o inteiro como recomendação prática.
-  Se o PFC exigir apenas o Simplex, o inteiro vira opcional.
-- **D6 — Stack do PFC**: o texto cita TypeScript 6, Vitest 4 e TanStack Start. O projeto foi criado
-  com TypeScript 7 e Vitest 5 (versões atuais) e o plano previa React Router. Proposta: **ajustar o
-  código às versões do PFC** (TS 6, Vitest 4) e usar o **TanStack Router** com histórico em hash.
-  É a parte de navegação da família TanStack; o TanStack Start completo é voltado a servidor
-  (SSR), o que não se aplica a um site estático no GitHub Pages. Nesse caso, o texto do PFC
-  precisaria trocar "TanStack Start" por "TanStack Router".
-- **D7 — ChatBot com IA**: o PFC descreve um ChatBot com IA (premium) e já fala dele no passado
-  ("foi desenvolvida… com inteligência artificial integrada"). O briefing pede custo zero e
-  honestidade sobre o que é IA. Proposta: implementar o **assistente gratuito e offline** (sem IA
-  generativa), com a interface pronta para plugar uma IA; tratar o "ChatBot com IA premium"
-  como **modelo de negócio futuro**; e ajustar o texto do PFC e a etapa 2 da validação para
-  refletir o que de fato existir.
-- **D5 — Repositório**: este ambiente é temporário. Para não perder o trabalho, é preciso
-  conectar um repositório GitHub (que também será usado para publicar no GitHub Pages).
+| # | Decisão |
+|---|---|
+| D1 | PFC Versão 08 recebido e usado como referência (o arquivo não vai para o repositório público) |
+| D2 | Custo variável unitário **informado** pelo MEI (como no PFC), com ajuda opcional "calcular para mim" |
+| D3 | Período padrão: **1 semana**, alterável. Todas as quantidades usam o mesmo período |
+| D4 | Mostrar o resultado contínuo do **Simplex** e, ao lado, a alternativa em **unidades inteiras** calculada por **Programação Linear Inteira (Branch and Bound)**, nunca por arredondamento, com as diferenças e limitações explicadas |
+| D5 | Repositório GitHub: `mmel5557-sys/Optima` (acesso pela sessão ainda pendente) |
+| D6 | Versões do PFC: TypeScript 6, React 19, Tailwind 4, Vite 8, Vitest 4. **TanStack Start** avaliado e **adotado** (ver abaixo) |
+| D7 | Assistente gratuito, sem IA generativa. IA prevista como serviço premium futuro, conforme o PFC |
+
+### Avaliação do TanStack Start no GitHub Pages (D6)
+
+O TanStack Start é um framework "full-stack" (com servidor), mas tem dois recursos que permitem
+gerar um site 100% estático:
+
+- **Modo SPA** (`spa.enabled`): gera `_shell.html`, a casca do aplicativo;
+- **Pré-renderização** (`prerender`): gera um `index.html` pronto para cada página.
+
+Teste feito (projeto mínimo e depois a própria OPTIMA, servidos no subcaminho `/Optima/`, como
+no GitHub Pages): carregamento, navegação entre páginas, recarregar a página em qualquer
+endereço e página 404 funcionaram. Ajustes necessários:
+
+- `BASE_PATH` no build e `basepath` no roteador (o site fica em `/Optima/`);
+- `404.html` (cópia do `_shell.html`) e `.nojekyll`, criados por `scripts/postbuild.mjs`;
+- não é possível usar *server functions* nem *server routes* (exigem servidor). A OPTIMA não
+  precisa deles: o Simplex roda no navegador.
+
+Limitação conhecida: em endereços inexistentes, o React registra no console um aviso de
+"hidratação" (a casca e a página 404 diferem), mas a página "não encontrada" aparece normalmente.
+
+Observação: o npm 10 falha ao instalar o Vitest 4 (erro interno do npm). Use **npm 11**.
 
 ## 13. Próximas etapas
 
 | Etapa | Entregas | Como valido |
 |---|---|---|
-| 2 — Identidade e estrutura | Tokens (roxo/vinho equilibrados), tipografia, componentes, navegação, telas vazias navegáveis | Revisão visual por screenshots em 3 tamanhos de tela |
+| 2 — Identidade e estrutura ✅ | Tokens, tipografia, componentes, navegação, páginas e fluxo do assistente (formulários em prévia) | Screenshots em celular, tablet e computador; checagem automática de rolagem horizontal |
 | 3a — Domínio + modelo | Tipos, validações, conversão de unidades, `modelBuilder`, exemplo demo | Testes unitários |
 | 3b — Assistente de preenchimento | 6 passos guiados + persistência | Testes + E2E |
 | 3c — Resultados | Painel, gráficos, textos gerenciais | Testes com resultados conhecidos |
