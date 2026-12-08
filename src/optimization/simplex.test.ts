@@ -98,6 +98,39 @@ describe('Simplex — problemas clássicos com solução conhecida', () => {
   });
 });
 
+describe('Simplex — múltiplas soluções ótimas', () => {
+  it('detecta quando há mais de uma solução com o mesmo lucro', () => {
+    // Os dois produtos lucram 1 por unidade de recurso: qualquer divisão serve.
+    const sol = solveLP(lp('max', [1, 1], [[[1, 1], '<=', 4]]));
+    expect(sol.objectiveValue).toBe(4);
+    expect(sol.alternativeOptima).toBe(true);
+  });
+
+  it('não acusa múltiplas soluções quando o ótimo é único', () => {
+    const sol = solveLP(
+      lp('max', [3, 5], [
+        [[1, 0], '<=', 4],
+        [[0, 2], '<=', 12],
+        [[3, 2], '<=', 18],
+      ]),
+    );
+    expect(sol.alternativeOptima).toBe(false);
+  });
+
+  it('Wyndor com lucro alterado (3, 2): aresta ótima inteira', () => {
+    // 3x1 + 2x2 é paralela à restrição 3x1 + 2x2 <= 18 (Hillier & Lieberman).
+    const sol = solveLP(
+      lp('max', [3, 2], [
+        [[1, 0], '<=', 4],
+        [[0, 2], '<=', 12],
+        [[3, 2], '<=', 18],
+      ]),
+    );
+    expect(sol.objectiveValue).toBe(18);
+    expect(sol.alternativeOptima).toBe(true);
+  });
+});
+
 describe('Simplex — detecção de problemas sem solução', () => {
   it('inviável: x <= 2 e x >= 3', () => {
     const sol = solveLP(

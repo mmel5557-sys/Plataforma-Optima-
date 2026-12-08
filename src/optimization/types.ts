@@ -88,5 +88,11 @@ export interface LPSolution {
    */
   reducedCosts: number[];
   iterations: { phase1: number; phase2: number };
+  /**
+   * Existem outras soluções com o MESMO valor ótimo (múltiplas soluções
+   * ótimas). Detectado quando uma variável fora da base tem custo reduzido
+   * zero e pode entrar na base mudando o ponto encontrado.
+   */
+  alternativeOptima: boolean;
   trace?: PivotStep[];
 }

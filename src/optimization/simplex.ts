@@ -156,6 +156,7 @@ export function solveLP(lp: LinearProgram, options: SimplexOptions = {}): LPSolu
     constraints: [],
     reducedCosts: new Array(n).fill(NaN),
     iterations,
+    alternativeOptima: false,
     trace,
   });
 
@@ -215,6 +216,20 @@ export function solveLP(lp: LinearProgram, options: SimplexOptions = {}): LPSolu
   const shadowPrices = unitCol.map((col, i) => clean(sign * rowSign[i] * obj[col]));
   const reducedCosts = values.map((_, j) => clean(Math.max(0, obj[j])));
 
+  // Múltiplas soluções ótimas: alguma coluna fora da base (não artificial)
+  // com custo reduzido zero cuja entrada na base muda o ponto (passo > 0).
+  const inBasis = new Set(basis);
+  let alternativeOptima = false;
+  for (let j = 0; j < artStart && !alternativeOptima; j++) {
+    if (inBasis.has(j) || Math.abs(obj[j]) > 1e-7) continue;
+    let minRatio = Infinity;
+    for (let i = 0; i < m; i++) {
+      if (T[i][j] > EPS) minRatio = Math.min(minRatio, T[i][rhsCol] / T[i][j]);
+    }
+    // Sem limite (raio) ou passo positivo: há outra solução ótima diferente.
+    if (minRatio > 1e-7) alternativeOptima = true;
+  }
+
   return {
     status: 'optimal',
     objectiveValue: clean(dot(lp.objective, values)),
@@ -222,6 +237,7 @@ export function solveLP(lp: LinearProgram, options: SimplexOptions = {}): LPSolu
     constraints: evaluateConstraints(lp, values, shadowPrices),
     reducedCosts,
     iterations,
+    alternativeOptima,
     trace,
   };
 }
