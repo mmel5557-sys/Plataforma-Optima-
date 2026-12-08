@@ -1,7 +1,7 @@
 import { createRouter } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen';
 
-/** O caminho base vem do Vite (ex.: "/Optima/" no GitHub Pages). */
+/** O caminho base vem do Vite (ex.: "/Plataforma-Optima-/" no GitHub Pages). */
 const basepath = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
 export function getRouter() {

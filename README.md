@@ -43,14 +43,14 @@ Abra http://localhost:3000.
 | `npm run build` | Gera o site final em `dist/client` |
 | `npm run preview` | Serve o site final localmente, como no GitHub Pages |
 
-Para conferir o site final exatamente como ficará no GitHub Pages (no subcaminho `/Optima/`):
+Para conferir o site final exatamente como ficará no GitHub Pages (no subcaminho `/Plataforma-Optima-/`):
 
 ```bash
-BASE_PATH=/Optima/ npm run build
+BASE_PATH=/Plataforma-Optima-/ npm run build
 ```
 
 ```bash
-BASE_PATH=/Optima/ npm run preview
+BASE_PATH=/Plataforma-Optima-/ npm run preview
 ```
 
 ## Publicar no GitHub Pages

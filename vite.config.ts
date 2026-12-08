@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 
 /**
  * Caminho base do site.
- * - No GitHub Pages o site fica em https://USUARIO.github.io/Optima/ → BASE_PATH=/Optima/
+ * - No GitHub Pages o site fica em https://USUARIO.github.io/Plataforma-Optima-/ → BASE_PATH=/Plataforma-Optima-/
  * - Localmente (npm run dev) fica na raiz: http://localhost:3000/
  */
 const base = process.env.BASE_PATH ?? '/';

@@ -1,5 +1,5 @@
 // Servidor local que imita o GitHub Pages, para conferir o build final.
-// Uso: BASE_PATH=/Optima/ npm run build && BASE_PATH=/Optima/ npm run preview
+// Uso: BASE_PATH=/Plataforma-Optima-/ npm run build && BASE_PATH=/Plataforma-Optima-/ npm run preview
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';

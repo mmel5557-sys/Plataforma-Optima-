@@ -245,7 +245,7 @@ Textos montados por regras a partir dos números reais do modelo, sem frases pro
 | D2 | Custo variável unitário **informado** pelo MEI (como no PFC), com ajuda opcional "calcular para mim" |
 | D3 | Período padrão: **1 semana**, alterável. Todas as quantidades usam o mesmo período |
 | D4 | Mostrar o resultado contínuo do **Simplex** e, ao lado, a alternativa em **unidades inteiras** calculada por **Programação Linear Inteira (Branch and Bound)**, nunca por arredondamento, com as diferenças e limitações explicadas |
-| D5 | Repositório GitHub: `mmel5557-sys/Optima` (acesso pela sessão ainda pendente) |
+| D5 | Repositório GitHub: `mmel5557-sys/Plataforma-Optima-`. Site: https://mmel5557-sys.github.io/Plataforma-Optima-/ |
 | D6 | Versões do PFC: TypeScript 6, React 19, Tailwind 4, Vite 8, Vitest 4. **TanStack Start** avaliado e **adotado** (ver abaixo) |
 | D7 | Assistente gratuito, sem IA generativa. IA prevista como serviço premium futuro, conforme o PFC |
 
